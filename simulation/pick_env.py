@@ -182,7 +182,8 @@ class RoArmPickEnv(gym.Env):
         obs = self._obs()
         reward = float(self.compute_reward(obs["achieved_goal"], obs["desired_goal"], {}))
         success = bool(self._distance(obs["achieved_goal"], obs["desired_goal"]) < SUCCESS_RADIUS)
-        truncated = self._steps >= self.max_steps
+        cube_fell = obs["observation"][7] < -0.01   # cube z < floor — episode is unrecoverable
+        truncated = self._steps >= self.max_steps or cube_fell
         return obs, reward, False, truncated, {"is_success": success}
 
     # ---- goal-env interface (HER calls compute_reward with batches) -----------

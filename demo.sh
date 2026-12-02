@@ -36,7 +36,7 @@ case "${1:-}" in
     echo "    Drag the GREEN SPHERE in the viewer — the arm chases it."
     echo "    Press Escape or close viewer to exit."
     cd "$SIM_DIR"
-    $PY play_policy.py --task reach --follow
+    $PY play_policy.py --task reach --follow --model "$REACH_MODEL"
     ;;
 
   arm)
